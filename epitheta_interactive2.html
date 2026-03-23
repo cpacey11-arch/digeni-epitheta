@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Επίθετα σε -ης, -ης, -ες | Διαδραστικές Ασκήσεις</title>
+<style>
+  :root {
+    --navy: #1F4E79;
+    --blue: #2E75B6;
+    --orange: #C55A11;
+    --lightblue: #DEEAF1;
+    --verylightblue: #EBF3F9;
+    --green: #2e7d32;
+    --red: #c62828;
+    --bg: #f0f4f8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: var(--bg); color: #222; font-size: 15px; line-height: 1.6; }
+
+  header { background: linear-gradient(135deg, var(--navy) 0%, var(--blue) 100%); color: white; padding: 28px 24px 20px; text-align: center; }
+  header h1 { font-size: 1.7em; margin-bottom: 6px; }
+  header p { font-size: 0.95em; opacity: 0.85; }
+
+  .container { max-width: 860px; margin: 0 auto; padding: 24px 16px; }
+
+  .section { background: white; border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,0.08); margin-bottom: 28px; overflow: hidden; }
+  .section-header { padding: 14px 20px; font-weight: bold; font-size: 1.05em; display: flex; align-items: center; gap: 10px; }
+  .section-header.theory { background: var(--navy); color: white; }
+  .section-header.exercise { background: var(--orange); color: white; }
+  .section-body { padding: 20px; }
+
+  /* THEORY TABLES */
+  .theory-table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 0.93em; }
+  .theory-table .tbl-title { background: var(--navy); color: white; text-align: center; font-weight: bold; padding: 9px; }
+  .theory-table .tbl-num { background: var(--blue); color: white; text-align: center; font-weight: bold; padding: 7px; }
+  .theory-table th { background: var(--blue); color: white; padding: 8px 10px; text-align: center; border: 1px solid #aaa; }
+  .theory-table td { padding: 7px 10px; border: 1px solid #ccc; text-align: center; }
+  .theory-table tr:nth-child(odd) td { background: white; }
+  .theory-table tr:nth-child(even) td { background: var(--verylightblue); }
+  .ptosi { background: var(--lightblue) !important; font-weight: bold; }
+  .dash-cell { background: #f5f5f5 !important; color: #999; font-style: italic; }
+
+  .tip-box { background: #fff8e1; border-left: 4px solid #f9a825; padding: 10px 14px; border-radius: 0 6px 6px 0; margin: 12px 0; font-size: 0.93em; color: #555; }
+
+  /* TABS */
+  .tabs { display: flex; border-bottom: 3px solid var(--blue); margin-bottom: 22px; flex-wrap: wrap; gap: 4px; }
+  .tab-btn { padding: 8px 15px; border: none; background: #ddd; cursor: pointer; border-radius: 6px 6px 0 0; font-family: inherit; font-size: 0.88em; font-weight: bold; color: #555; transition: all 0.2s; }
+  .tab-btn.active { background: var(--blue); color: white; }
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* MULTIPLE CHOICE */
+  .mc-item { margin: 12px 0; }
+  .mc-label { font-weight: 500; margin-bottom: 7px; display: block; }
+  .mc-options { display: flex; flex-wrap: wrap; gap: 8px; }
+  .mc-btn { padding: 6px 15px; border: 2px solid var(--blue); border-radius: 20px; background: white; color: var(--blue); cursor: pointer; font-size: 0.9em; transition: all 0.15s; font-family: inherit; }
+  .mc-btn:hover:not(.disabled) { background: var(--lightblue); }
+  .mc-btn.selected { background: var(--lightblue); font-weight: bold; }
+  .mc-btn.correct { background: #e8f5e9 !important; border-color: var(--green) !important; color: var(--green) !important; font-weight: bold; }
+  .mc-btn.wrong { background: #ffebee !important; border-color: var(--red) !important; color: var(--red) !important; text-decoration: line-through; }
+  .mc-btn.disabled { pointer-events: none; opacity: 0.45; }
+  .mc-btn.disabled.correct { opacity: 1; }
+
+  /* FILL IN */
+  .fill-item { margin: 11px 0; display: flex; align-items: baseline; gap: 6px; flex-wrap: wrap; }
+  .fill-item label { font-weight: 500; min-width: 18px; }
+  .hint-text { font-size: 0.82em; color: #888; font-style: italic; }
+  .fill-input { border: none; border-bottom: 2px solid var(--blue); padding: 2px 6px; font-size: 1em; font-family: inherit; width: 180px; background: transparent; outline: none; transition: border-color 0.2s; }
+  .fill-input:focus { border-color: var(--orange); }
+  .fill-input.correct { border-color: var(--green); color: var(--green); background: #e8f5e9; border-radius: 4px 4px 0 0; }
+  .fill-input.wrong { border-color: var(--red); color: var(--red); background: #ffebee; border-radius: 4px 4px 0 0; }
+
+  /* KLINSI TABLE */
+  .klinsi-wrap { margin: 10px 0; }
+  .klinsi-label { font-weight: bold; color: var(--blue); margin-bottom: 6px; font-size: 0.95em; }
+  .klinsi-table { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+  .klinsi-table th { background: var(--blue); color: white; padding: 7px 8px; text-align: center; border: 1px solid #aaa; }
+  .klinsi-table .klinsi-title { background: var(--navy); color: white; text-align: center; font-weight: bold; padding: 8px; border: 1px solid #aaa; }
+  .klinsi-table .klinsi-num { background: var(--blue); color: white; text-align: center; font-weight: bold; padding: 6px; border: 1px solid #aaa; }
+  .klinsi-table td { border: 1px solid #ccc; padding: 5px 6px; text-align: center; }
+  .klinsi-table .kpt { background: var(--lightblue); font-weight: bold; }
+  .klinsi-table tr:nth-child(odd) td:not(.kpt) { background: white; }
+  .klinsi-table tr:nth-child(even) td:not(.kpt) { background: var(--verylightblue); }
+  .klinsi-table .kdash { background: #f5f5f5; color: #aaa; font-style: italic; }
+  .klinsi-table .fill-input { width: 120px; }
+
+  /* BUTTONS */
+  .check-btn { margin-top: 16px; padding: 9px 22px; background: var(--navy); color: white; border: none; border-radius: 6px; cursor: pointer; font-size: 0.95em; font-family: inherit; font-weight: bold; transition: background 0.2s; }
+  .check-btn:hover { background: var(--blue); }
+  .reset-btn { margin-top: 8px; margin-left: 10px; padding: 9px 16px; background: #eee; color: #555; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9em; font-family: inherit; transition: background 0.2s; }
+  .reset-btn:hover { background: #ddd; }
+
+  .score-badge { display: inline-block; margin-top: 12px; padding: 8px 18px; border-radius: 20px; font-weight: bold; font-size: 0.95em; }
+  .score-perfect { background: #e8f5e9; color: var(--green); border: 2px solid var(--green); }
+  .score-good { background: #fff8e1; color: #e65100; border: 2px solid #f9a825; }
+  .score-low { background: #ffebee; color: var(--red); border: 2px solid var(--red); }
+
+  .exercise-instructions { background: var(--verylightblue); border-radius: 6px; padding: 10px 14px; margin-bottom: 16px; font-style: italic; color: #444; font-size: 0.93em; }
+
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.25em; }
+    .tab-btn { font-size: 0.78em; padding: 7px 10px; }
+    .fill-input { width: 130px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📘 Επίθετα σε <em>-ης, -ης, -ες</em></h1>
+  <p>Διγενή Επίθετα — Διαδραστικές Ασκήσεις &nbsp;|&nbsp; ΣΤ΄ Δημοτικού</p>
+</header>
+
+<div class="container">
+
+  <div class="tabs">
+    <button class="tab-btn active" onclick="showTab('theory',this)">📖 Θεωρία</button>
+    <button class="tab-btn" onclick="showTab('ex1',this)">Άσκ. 1 — Επιλογή</button>
+    <button class="tab-btn" onclick="showTab('ex2',this)">Άσκ. 2 — Συμπλήρωση</button>
+    <button class="tab-btn" onclick="showTab('ex3',this)">Άσκ. 3 — Κλίση</button>
+    <button class="tab-btn" onclick="showTab('ex4',this)">Άσκ. 4 — Μεταφορά</button>
+    <button class="tab-btn" onclick="showTab('ex5',this)">Άσκ. 5 — Λάθη</button>
+    <button class="tab-btn" onclick="showTab('ex6',this)">Άσκ. 6 — Γένος</button>
+  </div>
+
+  <!-- ===== THEORY ===== -->
+  <div id="tab-theory" class="tab-panel active">
+    <div class="section">
+      <div class="section-header theory">📖 Τι είναι τα διγενή επίθετα σε -ης, -ης, -ες;</div>
+      <div class="section-body">
+        <p>Τα επίθετα αυτά έχουν τον <strong>ίδιο τύπο για αρσενικό και θηλυκό</strong>, αλλά <strong>διαφορετικό τύπο για ουδέτερο</strong>. Η κλητική <strong>δεν χρησιμοποιείται</strong> (–).</p>
+        <div class="tip-box">✏️ <strong>Παράδειγμα:</strong> ο/η <em>ακριβής</em> — το <em>ακριβές</em></div>
+
+        <table class="theory-table">
+          <tr><td colspan="4" class="tbl-title">Κλίση: ο/η ακριβής — το ακριβές</td></tr>
+          <tr><td colspan="4" class="tbl-num">Ενικός αριθμός</td></tr>
+          <tr><th>Πτώση</th><th>Αρσενικό</th><th>Θηλυκό</th><th>Ουδέτερο</th></tr>
+          <tr><td class="ptosi">Ον.</td><td>ο ακριβής</td><td>η ακριβής</td><td>το ακριβές</td></tr>
+          <tr><td class="ptosi">Γεν.</td><td>του ακριβούς</td><td>της ακριβούς</td><td>του ακριβούς</td></tr>
+          <tr><td class="ptosi">Αιτ.</td><td>τον ακριβή</td><td>την ακριβή</td><td>το ακριβές</td></tr>
+          <tr><td class="ptosi">Κλ.</td><td class="dash-cell">–</td><td class="dash-cell">–</td><td class="dash-cell">–</td></tr>
+          <tr><td colspan="4" class="tbl-num">Πληθυντικός αριθμός</td></tr>
+          <tr><th>Πτώση</th><th>Αρσενικό</th><th>Θηλυκό</th><th>Ουδέτερο</th></tr>
+          <tr><td class="ptosi">Ον.</td><td>οι ακριβείς</td><td>οι ακριβείς</td><td>τα ακριβή</td></tr>
+          <tr><td class="ptosi">Γεν.</td><td>των ακριβών</td><td>των ακριβών</td><td>των ακριβών</td></tr>
+          <tr><td class="ptosi">Αιτ.</td><td>τους ακριβείς</td><td>τις ακριβείς</td><td>τα ακριβή</td></tr>
+          <tr><td class="ptosi">Κλ.</td><td class="dash-cell">–</td><td class="dash-cell">–</td><td class="dash-cell">–</td></tr>
+        </table>
+
+        <div class="tip-box">💡 <strong>Έτσι κλίνονται:</strong> <em>ευγενής, ασθενής, δημοφιλής, συνεχής, επιεικής, επιμελής, διεθνής, επιτυχής, ειλικρινής, εμφανής</em> κ.ά.</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EX 1: MULTIPLE CHOICE ===== -->
+  <div id="tab-ex1" class="tab-panel">
+    <div class="section">
+      <div class="section-header exercise">✏️ Άσκηση 1 — Διάλεξε τον σωστό τύπο</div>
+      <div class="section-body">
+        <div class="exercise-instructions">Πάτησε τον σωστό τύπο του επιθέτου για κάθε πρόταση.</div>
+        <div id="mc-items"></div>
+        <button class="check-btn" onclick="checkMC()">✓ Έλεγχος</button>
+        <button class="reset-btn" onclick="resetMC()">↺ Επανεκκίνηση</button>
+        <div id="mc-score"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EX 2: FILL IN ===== -->
+  <div id="tab-ex2" class="tab-panel">
+    <div class="section">
+      <div class="section-header exercise">✏️ Άσκηση 2 — Συμπλήρωσε τον σωστό τύπο</div>
+      <div class="section-body">
+        <div class="exercise-instructions">Γράψε τον κατάλληλο τύπο του επιθέτου που δίνεται στην παρένθεση.</div>
+        <div id="fill-items"></div>
+        <button class="check-btn" onclick="checkFill()">✓ Έλεγχος</button>
+        <button class="reset-btn" onclick="resetFill()">↺ Επανεκκίνηση</button>
+        <div id="fill-score"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EX 3: KLINSI TABLE ===== -->
+  <div id="tab-ex3" class="tab-panel">
+    <div class="section">
+      <div class="section-header exercise">✏️ Άσκηση 3 — Κλίσε στον πίνακα</div>
+      <div class="section-body">
+        <div class="exercise-instructions">Συμπλήρωσε τον πίνακα κλίνοντας το επίθετο «επιτυχής» και στους δύο αριθμούς. Η κλητική συμπληρώνεται αυτόματα.</div>
+        <div id="klinsi-container"></div>
+        <button class="check-btn" onclick="checkKlinsi()">✓ Έλεγχος</button>
+        <button class="reset-btn" onclick="resetKlinsi()">↺ Επανεκκίνηση</button>
+        <div id="klinsi-score"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EX 4: TRANSFER ===== -->
+  <div id="tab-ex4" class="tab-panel">
+    <div class="section">
+      <div class="section-header exercise">✏️ Άσκηση 4 — Μεταφορά στον άλλο αριθμό</div>
+      <div class="section-body">
+        <div class="exercise-instructions">Γράψε τη φράση στον άλλο αριθμό, διατηρώντας την ίδια πτώση.</div>
+        <div id="transfer-items"></div>
+        <button class="check-btn" onclick="checkTransfer()">✓ Έλεγχος</button>
+        <button class="reset-btn" onclick="resetTransfer()">↺ Επανεκκίνηση</button>
+        <div id="transfer-score"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EX 5: ERROR CORRECTION ===== -->
+  <div id="tab-ex5" class="tab-panel">
+    <div class="section">
+      <div class="section-header exercise">✏️ Άσκηση 5 — Βρες και διόρθωσε το λάθος</div>
+      <div class="section-body">
+        <div class="exercise-instructions">Κάθε πρόταση έχει έναν λανθασμένο τύπο επιθέτου. Γράψε μόνο τον σωστό τύπο.</div>
+        <div id="error-items"></div>
+        <button class="check-btn" onclick="checkErrors()">✓ Έλεγχος</button>
+        <button class="reset-btn" onclick="resetErrors()">↺ Επανεκκίνηση</button>
+        <div id="error-score"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== EX 6: GENDER TABLE ===== -->
+  <div id="tab-ex6" class="tab-panel">
+    <div class="section">
+      <div class="section-header exercise">✏️ Άσκηση 6 — Συμπλήρωσε τον πίνακα γένους</div>
+      <div class="section-body">
+        <div class="exercise-instructions">Δίνεται ένας τύπος. Γράψε τους άλλους δύο τύπους ονομαστικής ενικού.</div>
+        <div id="gender-items"></div>
+        <button class="check-btn" onclick="checkGender()">✓ Έλεγχος</button>
+        <button class="reset-btn" onclick="resetGender()">↺ Επανεκκίνηση</button>
+        <div id="gender-score"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ---- TABS ----
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ---- NORMALIZE (ignore accents for comparison) ----
+function norm(s) {
+  return s.trim().toLowerCase()
+    .replace(/ά/g,'α').replace(/έ/g,'ε').replace(/ή/g,'η').replace(/ί/g,'ι')
+    .replace(/ό/g,'ο').replace(/ύ/g,'υ').replace(/ώ/g,'ω')
+    .replace(/ϊ/g,'ι').replace(/ϋ/g,'υ').replace(/ΐ/g,'ι').replace(/ΰ/g,'υ');
+}
+
+function showScore(id, correct, total) {
+  const pct = Math.round(correct/total*100);
+  const cls = pct>=90?'score-perfect':pct>=60?'score-good':'score-low';
+  const msg = pct>=90?'🎉 Μπράβο!':pct>=60?'👍 Συνέχισε!':'📚 Ξαναπροσπάθησε!';
+  document.getElementById(id).innerHTML = `<div class="score-badge ${cls}">${correct}/${total} σωστά (${pct}%) — ${msg}</div>`;
+}
+
+// ===== EX 1: MULTIPLE CHOICE =====
+const mcData = [
+  { s:"1. Ο ________ μαθητής πήρε άριστα.", opts:["επιμελής","επιμελές","επιμελή"], ans:"επιμελής" },
+  { s:"2. Η ________ κυρία μας χαιρέτισε θερμά.", opts:["ευγενής","ευγενές","ευγενείς"], ans:"ευγενής" },
+  { s:"3. Το ________ φεστιβάλ έλκυσε χιλιάδες επισκέπτες.", opts:["διεθνής","διεθνές","διεθνείς"], ans:"διεθνές" },
+  { s:"4. Τον ________ αθλητή τίμησαν με μετάλλιο.", opts:["επιτυχής","επιτυχή","επιτυχείς"], ans:"επιτυχή" },
+  { s:"5. Οι ________ νοσηλεύτηκαν στο νοσοκομείο.", opts:["ασθενής","ασθενείς","ασθενές"], ans:"ασθενείς" },
+  { s:"6. Των ________ μαθητών η εργασία βραβεύτηκε.", opts:["επιμελής","επιμελών","επιμελείς"], ans:"επιμελών" },
+  { s:"7. Τις ________ απαντήσεις εκτίμησε ο δάσκαλος.", opts:["ειλικρινής","ειλικρινείς","ειλικρινή"], ans:"ειλικρινείς" },
+  { s:"8. Τα ________ τραγούδια παίζονται παντού.", opts:["δημοφιλής","δημοφιλές","δημοφιλή"], ans:"δημοφιλή" },
+  { s:"9. Μιλήσαμε με μια ________ καθηγήτρια.", opts:["επιεικής","επιεικές","επιεικείς"], ans:"επιεικής" },
+  { s:"10. Οι ________ συνεργάτες μας βοήθησαν.", opts:["συνεπής","συνεπείς","συνεπές"], ans:"συνεπείς" },
+];
+
+function buildMC() {
+  document.getElementById('mc-items').innerHTML = mcData.map((item,i) =>
+    `<div class="mc-item">
+      <span class="mc-label">${item.s}</span>
+      <div class="mc-options">${item.opts.map(o =>
+        `<button class="mc-btn" data-q="${i}" data-v="${o}" onclick="selMC(this)">${o}</button>`).join('')}
+      </div>
+    </div>`
+  ).join('');
+  document.getElementById('mc-score').innerHTML = '';
+}
+
+function selMC(btn) {
+  const q = btn.dataset.q;
+  document.querySelectorAll(`[data-q="${q}"]`).forEach(b => { b.classList.remove('selected'); delete b.dataset.sel; });
+  btn.classList.add('selected');
+  btn.dataset.sel = '1';
+}
+
+function checkMC() {
+  let ok = 0;
+  mcData.forEach((item,i) => {
+    const btns = document.querySelectorAll(`[data-q="${i}"]`);
+    let found = false;
+    btns.forEach(b => {
+      if (b.dataset.sel) {
+        found = true;
+        b.classList.add(b.dataset.v === item.ans ? 'correct' : 'wrong');
+        b.classList.add('disabled');
+        if (b.dataset.v === item.ans) ok++;
+      } else b.classList.add('disabled');
+    });
+    if (!found) btns.forEach(b => { if (b.dataset.v===item.ans) b.classList.add('correct'); });
+  });
+  showScore('mc-score', ok, mcData.length);
+}
+function resetMC() { buildMC(); }
+
+// ===== EX 2: FILL IN =====
+const fillData = [
+  { pre:"Η", hint:"(ο επιτυχής)", post:"ομάδα πανηγύρισε.", ans:["επιτυχής"] },
+  { pre:"Το", hint:"(ο συνεχής)", post:"θόρυβος με ενόχλησε.", ans:["συνεχής"] },
+  { pre:"Μιλάμε για μια", hint:"(ο ειλικρινής)", post:"φιλία.", ans:["ειλικρινή"] },
+  { pre:"Χαιρόμαστε για την", hint:"(ο επιτυχής)", post:"έκβαση.", ans:["επιτυχή"] },
+  { pre:"Είδαμε τον", hint:"(ο δημοφιλής)", post:"τραγουδιστή.", ans:["δημοφιλή"] },
+  { pre:"Μιλήσαμε με τους", hint:"(ο ευγενής)", post:"επισκέπτες.", ans:["ευγενείς"] },
+  { pre:"Αγαπάμε τα", hint:"(ο δημοφιλής)", post:"παιχνίδια.", ans:["δημοφιλή"] },
+  { pre:"Εκτιμούμε τις", hint:"(ο συνεχής)", post:"προσπάθειές σας.", ans:["συνεχείς"] },
+  { pre:"Θαύμασα τα", hint:"(ο επιμελής)", post:"έργα.", ans:["επιμελή"] },
+  { pre:"Συζητήσαμε με", hint:"(ο διεθνής)", post:"αξιωματούχους.", ans:["διεθνείς"] },
+];
+
+function buildFill() {
+  document.getElementById('fill-items').innerHTML = fillData.map((item,i) =>
+    `<div class="fill-item">
+      <label>${i+1}.</label>
+      ${item.pre}
+      <input class="fill-input" id="fi-${i}" type="text" autocomplete="off" spellcheck="false">
+      <span class="hint-text">${item.hint}</span>
+      ${item.post}
+    </div>`
+  ).join('');
+  document.getElementById('fill-score').innerHTML = '';
+}
+
+function checkFill() {
+  let ok = 0;
+  fillData.forEach((item,i) => {
+    const inp = document.getElementById('fi-'+i);
+    const v = inp.value.trim();
+    inp.classList.remove('correct','wrong');
+    if (!v) return;
+    if (item.ans.some(a => norm(v)===norm(a))) { inp.classList.add('correct'); ok++; }
+    else { inp.classList.add('wrong'); inp.title='Σωστό: '+item.ans[0]; }
+  });
+  showScore('fill-score', ok, fillData.length);
+}
+function resetFill() { buildFill(); }
+
+// ===== EX 3: KLINSI =====
+const klinsiData = {
+  sing: [
+    { pt:"Ον.", arsen:"ο επιτυχής", thil:"η επιτυχής", oud:"το επιτυχές" },
+    { pt:"Γεν.", arsen:"του επιτυχούς", thil:"της επιτυχούς", oud:"του επιτυχούς" },
+    { pt:"Αιτ.", arsen:"τον επιτυχή", thil:"την επιτυχή", oud:"το επιτυχές" },
+  ],
+  plur: [
+    { pt:"Ον.", arsen:"οι επιτυχείς", thil:"οι επιτυχείς", oud:"τα επιτυχή" },
+    { pt:"Γεν.", arsen:"των επιτυχών", thil:"των επιτυχών", oud:"των επιτυχών" },
+    { pt:"Αιτ.", arsen:"τους επιτυχείς", thil:"τις επιτυχείς", oud:"τα επιτυχή" },
+  ]
+};
+
+function buildKlinsiHalf(rows, prefix, label) {
+  return `<div class="klinsi-wrap">
+    <div class="klinsi-label">${label}</div>
+    <table class="klinsi-table">
+      <tr><th>Πτώση</th><th>Αρσενικό</th><th>Θηλυκό</th><th>Ουδέτερο</th></tr>
+      ${rows.map((r,i) => `<tr>
+        <td class="kpt">${r.pt}</td>
+        <td><input class="fill-input" id="${prefix}-arsen-${i}" type="text" autocomplete="off" spellcheck="false" placeholder="αρσ."></td>
+        <td><input class="fill-input" id="${prefix}-thil-${i}" type="text" autocomplete="off" spellcheck="false" placeholder="θηλ."></td>
+        <td><input class="fill-input" id="${prefix}-oud-${i}" type="text" autocomplete="off" spellcheck="false" placeholder="ουδ."></td>
+      </tr>`).join('')}
+      <tr>
+        <td class="kpt">Κλ.</td>
+        <td class="kdash">–</td><td class="kdash">–</td><td class="kdash">–</td>
+      </tr>
+    </table>
+  </div>`;
+}
+
+function buildKlinsi() {
+  document.getElementById('klinsi-container').innerHTML =
+    buildKlinsiHalf(klinsiData.sing, 'ks', 'Ενικός αριθμός') +
+    buildKlinsiHalf(klinsiData.plur, 'kp', 'Πληθυντικός αριθμός');
+  document.getElementById('klinsi-score').innerHTML = '';
+}
+
+function checkKlinsiHalf(rows, prefix) {
+  let ok=0, total=0;
+  rows.forEach((r,i) => {
+    ['arsen','thil','oud'].forEach(g => {
+      const inp = document.getElementById(`${prefix}-${g}-${i}`);
+      total++;
+      const v = inp.value.trim();
+      inp.classList.remove('correct','wrong');
+      if (!v) return;
+      if (norm(v)===norm(r[g])) { inp.classList.add('correct'); ok++; }
+      else { inp.classList.add('wrong'); inp.title='Σωστό: '+r[g]; }
+    });
+  });
+  return {ok,total};
+}
+
+function checkKlinsi() {
+  const s = checkKlinsiHalf(klinsiData.sing,'ks');
+  const p = checkKlinsiHalf(klinsiData.plur,'kp');
+  showScore('klinsi-score', s.ok+p.ok, s.total+p.total);
+}
+function resetKlinsi() { buildKlinsi(); }
+
+// ===== EX 4: TRANSFER =====
+const transferData = [
+  { q:"ο επιμελής φοιτητής", ans:["οι επιμελείς φοιτητές"] },
+  { q:"των ειλικρινών λόγων", ans:["του ειλικρινούς λόγου"] },
+  { q:"τις ευγενείς κυρίες", ans:["την ευγενή κυρία"] },
+  { q:"τα διεθνή φεστιβάλ", ans:["το διεθνές φεστιβάλ"] },
+  { q:"τον ασθενή (αρρ.)", ans:["τους ασθενείς"] },
+  { q:"οι δημοφιλείς καλλιτέχνες", ans:["ο δημοφιλής καλλιτέχνης"] },
+  { q:"της συνεχούς βροχής", ans:["των συνεχών βροχών"] },
+  { q:"το επιτυχές έργο", ans:["τα επιτυχή έργα"] },
+];
+
+function buildTransfer() {
+  document.getElementById('transfer-items').innerHTML = transferData.map((item,i) =>
+    `<div class="fill-item">
+      <label>${i+1}.</label>
+      <strong>${item.q}</strong>
+      <span style="margin:0 4px">→</span>
+      <input class="fill-input" id="tr-${i}" type="text" autocomplete="off" spellcheck="false" style="width:230px">
+    </div>`
+  ).join('');
+  document.getElementById('transfer-score').innerHTML = '';
+}
+
+function checkTransfer() {
+  let ok=0;
+  transferData.forEach((item,i) => {
+    const inp = document.getElementById('tr-'+i);
+    const v = inp.value.trim();
+    inp.classList.remove('correct','wrong');
+    if (!v) return;
+    if (item.ans.some(a=>norm(v)===norm(a))) { inp.classList.add('correct'); ok++; }
+    else { inp.classList.add('wrong'); inp.title='Σωστό: '+item.ans[0]; }
+  });
+  showScore('transfer-score', ok, transferData.length);
+}
+function resetTransfer() { buildTransfer(); }
+
+// ===== EX 5: ERROR CORRECTION =====
+const errorData = [
+  { s:"Μίλησε με τους <u>ευγενής</u> επισκέπτες.", wrong:"ευγενής", correct:"ευγενείς" },
+  { s:"Εκτιμάμε τον <u>επιμελές</u> δάσκαλο.", wrong:"επιμελές", correct:"επιμελή" },
+  { s:"Βοήθησε τη <u>ασθενής</u> γυναίκα.", wrong:"ασθενής", correct:"ασθενή" },
+  { s:"Των <u>συνεχείς</u> απεργιών βαρεθήκαμε.", wrong:"συνεχείς", correct:"συνεχών" },
+  { s:"Τιμήθηκε για τα <u>δημοφιλείς</u> τραγούδια του.", wrong:"δημοφιλείς", correct:"δημοφιλή" },
+  { s:"Εκτίμησε τη <u>συνεχούς</u> υποστήριξή σου.", wrong:"συνεχούς", correct:"συνεχή" },
+];
+
+function buildErrors() {
+  document.getElementById('error-items').innerHTML = errorData.map((item,i) =>
+    `<div style="margin:12px 0;">
+      <div style="background:#fff3e0;padding:8px 12px;border-radius:6px;margin-bottom:6px;font-style:italic;">${i+1}. ${item.s}</div>
+      <div class="fill-item">
+        <label>Σωστός τύπος αντί «<em>${item.wrong}</em>»:</label>
+        <input class="fill-input" id="er-${i}" type="text" autocomplete="off" spellcheck="false" style="width:160px">
+      </div>
+    </div>`
+  ).join('');
+  document.getElementById('error-score').innerHTML = '';
+}
+
+function checkErrors() {
+  let ok=0;
+  errorData.forEach((item,i) => {
+    const inp = document.getElementById('er-'+i);
+    const v = inp.value.trim();
+    inp.classList.remove('correct','wrong');
+    if (!v) return;
+    if (norm(v)===norm(item.correct)) { inp.classList.add('correct'); ok++; }
+    else { inp.classList.add('wrong'); inp.title='Σωστό: '+item.correct; }
+  });
+  showScore('error-score', ok, errorData.length);
+}
+function resetErrors() { buildErrors(); }
+
+// ===== EX 6: GENDER TABLE =====
+// Each row: [arsen, thil, oud] — one is given (not empty), two are blank
+const genderData = [
+  { given:'arsen', arsen:"ο ευγενής", thil:"η ευγενής", oud:"το ευγενές" },
+  { given:'thil',  arsen:"ο επιτυχής", thil:"η επιτυχής", oud:"το επιτυχές" },
+  { given:'oud',   arsen:"ο διεθνής", thil:"η διεθνής", oud:"το διεθνές" },
+  { given:'arsen', arsen:"ο επιμελής", thil:"η επιμελής", oud:"το επιμελές" },
+  { given:'thil',  arsen:"ο ειλικρινής", thil:"η ειλικρινής", oud:"το ειλικρινές" },
+  { given:'oud',   arsen:"ο ασθενής", thil:"η ασθενής", oud:"το ασθενές" },
+];
+
+function buildGender() {
+  const cols = ['arsen','thil','oud'];
+  const heads = ['Αρσενικό','Θηλυκό','Ουδέτερο'];
+  let html = `<table style="width:100%;border-collapse:collapse;font-size:0.92em;">
+    <tr>${heads.map(h=>`<th style="background:var(--blue);color:white;padding:8px;border:1px solid #aaa;text-align:center;">${h}</th>`).join('')}</tr>`;
+  genderData.forEach((row,i) => {
+    html += '<tr>' + cols.map(g => {
+      const bg = i%2===0?'white':'var(--verylightblue)';
+      if (g===row.given) {
+        return `<td style="border:1px solid #ccc;padding:7px;text-align:center;background:var(--lightblue);font-weight:bold;">${row[g]}</td>`;
+      } else {
+        return `<td style="border:1px solid #ccc;padding:5px;text-align:center;background:${bg};">
+          <input class="fill-input" id="gd-${i}-${g}" type="text" autocomplete="off" spellcheck="false" style="width:120px;text-align:center;">
+        </td>`;
+      }
+    }).join('') + '</tr>';
+  });
+  html += '</table>';
+  document.getElementById('gender-items').innerHTML = html;
+  document.getElementById('gender-score').innerHTML = '';
+}
+
+function checkGender() {
+  let ok=0, total=0;
+  const cols = ['arsen','thil','oud'];
+  genderData.forEach((row,i) => {
+    cols.forEach(g => {
+      if (g===row.given) return;
+      const inp = document.getElementById(`gd-${i}-${g}`);
+      total++;
+      const v = inp.value.trim();
+      inp.classList.remove('correct','wrong');
+      if (!v) return;
+      if (norm(v)===norm(row[g])) { inp.classList.add('correct'); ok++; }
+      else { inp.classList.add('wrong'); inp.title='Σωστό: '+row[g]; }
+    });
+  });
+  showScore('gender-score', ok, total);
+}
+function resetGender() { buildGender(); }
+
+// ---- INIT ----
+buildMC(); buildFill(); buildKlinsi(); buildTransfer(); buildErrors(); buildGender();
+</script>
+</body>
+</html>
